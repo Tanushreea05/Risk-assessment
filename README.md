@@ -1,184 +1,207 @@
+# Risk-assessment
+# EXPERIMENT 5: AUDITING CLOUD ACTIVITY USING AWS CLOUDTRAIL
+# Name: Tanushree A
+## AIM
+To audit and monitor cloud activity in AWS using AWS CloudTrail by viewing and analyzing recorded AWS events and identifying important audit information such as user identity, event name, event time, AWS service, region, and operation status.
 
-# Experiment 5 – Asset-Oriented Risk Assessment of Storage Assets in AWS
+## OBJECTIVE
+- To understand AWS CloudTrail and its purpose.
+- To monitor cloud activities using Event History.
+- To identify user identity and AWS service activities.
+- To analyze recorded AWS events.
+- To understand how CloudTrail supports auditing, accountability, and security monitoring.
 
-## Objective
-To identify storage assets in AWS S3, examine their security configurations, identify possible vulnerabilities and threats, and assess their likelihood, impact, and risk level.
-
-## Software / Cloud Services Required
+## REQUIREMENTS
 - AWS Account
 - Web Browser
 - Internet Connection
-- Amazon S3
-
-## Cloud Service Used
-
-| Cloud Platform | Storage Service |
-|---|---|
-| AWS | Amazon S3 |
+- Amazon S3 Access
+- AWS CloudTrail
 
 ---
 
-## PART A – AWS S3 STORAGE ASSESSMENT
+# PART A — ACCESS AWS CLOUDTRAIL
 
-### Step 1: Login to AWS
+### STEP 1: Login to AWS
+
 1. Open the AWS Management Console.
 2. Sign in using your AWS account.
-3. Search for S3.
-4. Select Amazon S3.
+3. In the AWS search bar, type `CloudTrail`.
+4. Select **AWS CloudTrail**.
 
-### Step 2: Create an S3 Bucket
-1. Navigate to Amazon S3 → Buckets.
-2. Select Create bucket.
-3. Enter a unique bucket name.
-4. Select the required namespace.
-5. Configure the bucket settings.
-6. Review the configuration.
+**Screenshot: AWS Management Console – CloudTrail Search**
+<img width="1565" height="801" alt="image" src="https://github.com/user-attachments/assets/be1e9c34-2996-400b-b1aa-b666385f454b" />
+<img width="1582" height="762" alt="image" src="https://github.com/user-attachments/assets/b7c3ca64-e662-4bff-9095-a076839b76f4" />
 
-**Bucket Creation Details:**
+### STEP 2: Open Event History
 
-| Parameter | Observation |
-|---|---|
-| Bucket Name | exp5-jayanin |
-| Namespace | Global namespace |
-| Object Ownership | Bucket owner enforced |
-| ACLs | Disabled |
+1. In the CloudTrail navigation menu, select **Event history**.
+2. CloudTrail displays recent AWS activities.
+3. Review the available events.
 
-**Screenshot 1 – S3 Bucket Creation Configuration**
+The Event History page displays the following information:
 
-<img width="1881" height="772" alt="Screenshot 2026-11-21 224334" src="https://github.com/user-attachments/assets/83b5bff2-c0b6-4236-b60a-29fad673f579" />
+- Event Time
+- Username
+- Event Name
+- Event Source
+- Resource Type
+- Resource Name
 
+**Screenshot: CloudTrail Event History**
 
-### Step 3: Configure Object Ownership
-1. Locate the Object Ownership section during bucket creation.
-2. Select ACLs disabled (recommended).
-3. Verify that Bucket owner enforced is displayed.
+<img width="1562" height="796" alt="image" src="https://github.com/user-attachments/assets/7b50debc-7dc7-4a74-a67d-08775cd815fb" />
 
-**Security Observation:**
-- ACLs are disabled.
-- All objects are owned by the bucket owner.
-- Access to the bucket and its objects is controlled using policies.
+---
 
-<img width="1906" height="767" alt="Screenshot 2026-11-21 224341" src="https://github.com/user-attachments/assets/9940bda5-1b5b-4a05-9e7a-a23cfed71aff" />
-<img width="1875" height="433" alt="Screenshot 2026-11-21 224348" src="https://github.com/user-attachments/assets/41af1c81-c387-4698-a587-7555ebde9abf" />
-<img width="1892" height="447" alt="Screenshot 2026-11-21 224354" src="https://github.com/user-attachments/assets/cff30544-da4b-47f3-a9af-43ef4ab5a2d0" />
+# PART B — ANALYZE A CLOUDTRAIL EVENT
 
+### STEP 3: Select an Event
 
-### Step 4: Upload Objects to S3
-1. Open the S3 bucket.
-2. Select Upload.
-3. Add the required files.
-4. Select Upload.
-5. Verify the upload status.
+1. From the Event History list, select an S3-related event.
+2. Click the event to open its details.
+3. Examine the event information and event record/JSON.
+4. Select the `CreateBucket` event.
 
-**Upload Observations:**
+### STEP 4: Analyze the CreateBucket Event
+
+The `CreateBucket` event indicates that an Amazon S3 bucket creation operation occurred.
+
+**Event Observation Table**
 
 | Parameter | Observation |
 |---|---|
-| Destination Bucket | exp2-bucket-jayani |
-| Files Uploaded | 3 |
-| Total Size | 2.5 MB |
-| Successful Uploads | 3 |
-| Failed Uploads | 0 |
-| Upload Status | Succeeded |
+| Event Time | December 01, 2026, 21:50:17 (UTC+05:30) |
+| User Name | root |
+| Event Name | CreateBucket |
+| Event Source | s3.amazonaws.com |
+| AWS Region | ap-south-1 |
+| Read-only | false |
+| Error Code | none |
+| Activity | S3 bucket creation |
 
-**Screenshot 2 – Successful File Upload**
+**Meaning of Important Fields**
 
-<img width="1070" height="457" alt="Screenshot 2026-11-21 224505" src="https://github.com/user-attachments/assets/b2828668-cd54-4390-917f-81b827f4ec58" />
+| Field | Meaning |
+|---|---|
+| Event Time | Time at which the activity occurred |
+| User Name | User/identity associated with the activity |
+| Event Name | AWS operation that was performed |
+| Event Source | AWS service that generated the event |
+| AWS Region | Region where the activity occurred |
+| Read-only | Indicates whether the event was only a read operation or involved a change |
+| Error Code | Indicates whether an error occurred |
+
+**Screenshot: CreateBucket Event Details**
+
+<img width="1562" height="796" alt="image" src="https://github.com/user-attachments/assets/39ee66bb-9819-42b9-88c4-b3e362f32e85" />
 
 
 ---
 
-## PART B – AWS RISK ASSESSMENT
+# PART C — IDENTIFY ANOTHER CLOUDTRAIL EVENT
 
-### Risk Assessment Method
+### STEP 5: Select Another Event
 
-Risk Score = Likelihood × Impact
+1. Return to **CloudTrail → Event History**.
+2. Select another event named `AutomatedDefaultVpcCreation` associated with Amazon EC2.
+3. Open its details.
+4. Record the important fields.
 
-**Likelihood Scale**
+### STEP 6: Analyze the Second Event
 
-| Score | Description |
+**Event Observation Table**
+
+| Parameter | Observation |
 |---|---|
-| 1 | Very Low |
-| 2 | Low |
-| 3 | Medium |
-| 4 | High |
-| 5 | Very High |
+| Event Time | October 31, 2026, 10:19:48 (UTC+05:30) |
+| User Name | - |
+| Event Name | AutomatedDefaultVpcCreation |
+| Event Source | ec2.amazonaws.com |
+| AWS Region | ap-south-1 |
+| Read-only | false |
+| Error Code | - |
+| Activity | Automated default VPC creation |
 
-**Impact Scale**
+**Screenshot: Second CloudTrail Event Details**
 
-| Score | Description |
-|---|---|
-| 1 | Very Low |
-| 2 | Low |
-| 3 | Medium |
-| 4 | High |
-| 5 | Very High |
+<img width="1552" height="797" alt="image" src="https://github.com/user-attachments/assets/cc685c55-36a8-48db-aeb6-38472e660673" />
 
-### Observed Security Configuration
+---
 
-| Security Control | Observation | Security Significance |
+# PART D — COMPARE THE EVENTS
+
+### STEP 7: Prepare the Audit Comparison
+
+The two CloudTrail events are compared based on their event time, user identity, event name, service, region, and operation status.
+
+| Parameter | Event 1 | Event 2 |
 |---|---|---|
-| Object Ownership | Bucket owner enforced | Objects are owned by the bucket owner |
-| ACL Configuration | Disabled | Prevents ACL-based access management |
-| File Upload | Successful | 3 files uploaded successfully |
-| Upload Failures | 0 | No upload failures recorded |
+| Event Time | December 01, 2026, 21:50:17 | October 31, 2026, 10:19:48 |
+| User Name | root | - |
+| Event Name | CreateBucket | AutomatedDefaultVpcCreation |
+| Event Source | s3.amazonaws.com | ec2.amazonaws.com |
+| AWS Region | ap-south-1 | ap-south-1 |
+| Read-only | false | false |
+| Error Code | none | - |
+| Activity | S3 bucket creation | Automated VPC creation |
 
-### Potential Risk Assessment
+---
 
-The following table identifies potential risks to evaluate. These are assessment scenarios, not confirmed vulnerabilities in the observed bucket.
+# PART E — SECURITY AUDIT ANALYSIS
 
-| Asset | Potential Vulnerability | Threat | Likelihood | Impact | Risk Score | Risk Level | Recommended Mitigation |
+### STEP 8: Identify Who, What, When, Where, and Result
+
+#### Event 1 — CreateBucket
+
+- **WHO?** The AWS root user (B MARLIYA BANU).
+- **WHAT?** Created an Amazon S3 bucket (`marliya-cloudtrail-lab-2026`) through the `CreateBucket` API call.
+- **WHEN?** December 01, 2026, at 21:50:17 (UTC+05:30).
+- **WHERE?** Asia Pacific (Mumbai) Region (`ap-south-1`).
+- **RESULT?** The operation succeeded with no error code generated.
+
+#### Event 2 — AutomatedDefaultVpcCreation
+
+- **WHO?** An automated AWS service process triggered by Amazon EC2 (`ec2.amazonaws.com`; User Name: `-`).
+- **WHAT?** Automatically created the default Virtual Private Cloud (VPC) through `AutomatedDefaultVpcCreation`.
+- **WHEN?** October 31, 2026, at 10:19:48 (UTC+05:30).
+- **WHERE?** Asia Pacific (Mumbai) Region (`ap-south-1`).
+- **RESULT?** The operation succeeded with no error code generated.
+
+### STEP 9: Prepare the Final Audit Table
+
+| Event Time | User | Event Name | Service | Region | Read-only | Result | Activity |
 |---|---|---|---|---|---|---|---|
-| S3 Bucket | Public access enabled | Unauthorized data access | 4 | 5 | 20 | Critical | Enable Block Public Access |
-| S3 Bucket | Versioning disabled | Permanent data loss | 3 | 4 | 12 | High | Enable bucket versioning |
-| S3 Bucket | Access logging disabled | Difficult security investigation | 3 | 3 | 9 | Medium | Enable appropriate logging |
-| S3 Bucket | Excessive permissions | Unauthorized access or modification | 3 | 4 | 12 | High | Apply least privilege |
+| December 01, 2026, 21:50:17 | root | CreateBucket | Amazon S3 | ap-south-1 | false | Success | S3 bucket creation |
+| October 31, 2026, 10:19:48 | - | AutomatedDefaultVpcCreation | Amazon EC2 | ap-south-1 | false | Success | Automated VPC creation |
 
 ---
 
-## PART C – SECURITY RECOMMENDATIONS
+# PART F — SCREENSHOTS TO SUBMIT
 
-1. Enable Block Public Access to prevent unintended public exposure.
-2. Enable S3 Versioning to recover accidentally deleted or modified objects.
-3. Enable appropriate logging to monitor bucket activity.
-4. Apply least-privilege IAM permissions.
-5. Use server-side encryption to protect stored data.
-6. Regularly review bucket policies and access permissions.
-7. Disable ACLs and use policy-based access control where appropriate.
+Capture and submit the following screenshots:
 
----
 
-## PART D – FINAL RISK SUMMARY
+# 1 . AWS CloudTrail Dashboard 
+<img width="1567" height="797" alt="image" src="https://github.com/user-attachments/assets/ab079618-c691-4b53-8954-b59a17340b05" />
 
-| Cloud | Asset | Potential Risk | Recommended Mitigation |
-|---|---|---|---|
-| AWS | S3 Bucket | Public data exposure | Enable Block Public Access |
-| AWS | S3 Bucket | Accidental data deletion | Enable Versioning |
-| AWS | S3 Bucket | Insufficient activity monitoring | Enable Logging |
-| AWS | S3 Bucket | Excessive permissions | Apply Least Privilege |
 
----
+# 2 . CloudTrail Event History 
+<img width="1565" height="802" alt="image" src="https://github.com/user-attachments/assets/a8fb6c7f-1161-40f3-948b-955fd9718a31" />
 
-## PART E – AZURE BLOB STORAGE
 
-Azure Blob Storage assessment was not performed because an Azure account was not available for this experiment.
+# 3 . CreateBucket Event Details 
+<img width="1562" height="797" alt="image" src="https://github.com/user-attachments/assets/771a67a0-9c6e-43a6-ad7d-cf22cd7f7a6e" />
 
-Therefore, the assessment was limited to Amazon S3.
+# 4 . Second CloudTrail Event Details 
+<img width="1567" height="800" alt="image" src="https://github.com/user-attachments/assets/0f7ff5fe-741b-44f9-8c25-2a155d0d5ce6" />
+
+# 5 . Final Audit / Observation Table 
+<img width="1606" height="567" alt="image" src="https://github.com/user-attachments/assets/846a89eb-4507-4ad0-9b43-ce96020201c4" />
+
 
 ---
 
-## PART F – SCREENSHOTS
+# RESULT
 
-### AWS S3
-1. S3 Bucket Creation Configuration
-2. Successful File Upload
-
----
-
-## RESULT
-
-The AWS S3 storage asset was examined, and its object ownership and ACL configuration were identified. Three files with a total size of 2.5 MB were successfully uploaded, with no upload failures.
-
-Potential storage security risks, including public access, disabled versioning, insufficient logging, and excessive permissions, were identified along with appropriate mitigation measures.
-
-The experiment demonstrated the importance of asset-oriented risk assessment and secure storage configuration in AWS.
+The cloud activities in AWS were successfully audited using AWS CloudTrail Event History. Different AWS events were examined based on event time, user identity, event name, event source, AWS Region, read-only status, and error status. The experiment demonstrated how AWS CloudTrail provides an audit trail for monitoring, accountability, and investigation of cloud activities.
